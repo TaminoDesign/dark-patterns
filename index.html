@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    .step {
+      border: 1px solid #ccc;
+      background: #fff;
+      margin-bottom: 20px;
+      padding: 20px;
+      position: relative;
+    }
+    h2 {
+      margin-top: 0;
+    }
+    .button {
+      display: inline-block;
+      background: #0078d7;
+      color: #fff;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .button:hover {
+      background: #005a9e;
+    }
+    .disclaimer {
+      font-size: 12px;
+      color: #555;
+      margin-top: 40px;
+      text-align: center;
+    }
+    .ad-banner {
+      background: #fffbcc;
+      border: 1px dashed #f1c40f;
+      padding: 10px;
+      margin: 10px 0;
+      text-align: center;
+      font-weight: bold;
+      color: #d35400;
+    }
+    .option {
+      margin: 10px 0;
+    }
+    input[type="radio"], input[type="checkbox"] {
+      margin-right: 8px;
+    }
+    .greyed-out {
+      color: #aaa;
+      font-size: 14px;
+    }
+    .fine-print {
+      font-size: 10px;
+      color: #999;
+    }
+    .hidden-link {
+      font-size: 12px;
+      color: #ccc;
+      cursor: pointer;
+      float: right;
+    }
+    .hidden-link:hover {
+      color: #333;
+    }
+    .upsell {
+      border: 1px solid #ccc;
+      background: #fff5f5;
+      padding: 15px;
+      margin-top: 20px;
+      position: relative;
+    }
+    .timer {
+      font-size: 18px;
+      font-weight: bold;
+      color: red;
+      margin: 10px 0;
+    }
+    .no-thanks {
+      font-size: 10px;
+      color: #ddd;
+      position: absolute;
+      bottom: 10px;
+      right: 15px;
+      cursor: pointer;
+    }
+    .no-thanks:hover {
+      color: #999;
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      flex-direction: column;
+    }
+    .overlay button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 4px;
+      background: #ff4136;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .overlay button:hover {
+      background: #c0392b;
+    }
+    .fake-popup {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #eafcff;
+      border: 1px solid #00aced;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #0077b5;
+      border-radius: 3px;
+    }
+  </style>
+  <script>
+    function nextStep(step) {
+      document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
+      document.getElementById(step).style.display = 'block';
+    }
+    function completeCheckout() {
+      document.querySelectorAll('.step').forEach(s => s.style.display = 'none');
+      document.getElementById('upsell').style.display = 'block';
+      startTimer();
+      showOverlay();
+      startFakePopups();
+    }
+    function startTimer() {
+      let timeLeft = 30;
+      const timerEl = document.getElementById('countdown');
+      const interval = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = "Offer ends in: " + timeLeft + "s";
+        if (timeLeft <= 0) {
+          clearInterval(interval);
+          timerEl.textContent = "Offer expired — but renewed automatically!";
+        }
+      }, 1000);
+    }
+    function showOverlay() {
+      const overlay = document.getElementById('overlay');
+      overlay.style.display = 'flex';
+    }
+    function closeOverlay() {
+      const overlay = document.getElementById('overlay');
+      overlay.style.display = 'none';
+    }
+    function startFakePopups() {
+      setInterval(() => {
+        const upsell = document.getElementById('upsell');
+        const popup = document.createElement('div');
+        popup.className = 'fake-popup';
+        popup.innerText = "🔥 Someone just bought this!";
+        upsell.appendChild(popup);
+        setTimeout(() => popup.remove(), 4000);
+      }, 5000);
+    }
+    function cancelOrder() {
+      alert("Before you cancel, please complete this quick survey.");
+      nextStep('step1');
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Checkout</h1>
+
+    <div id="step1" class="step">
+      <h2>Your Item</h2>
+      <p>Dark Pattern Awareness Guide – $9.99</p>
+      <a href="javascript:void(0)" class="button" onclick="nextStep('step2')">Continue</a>
+    </div>
+
+    <div id="step2" class="step" style="display:none;">
+      <h2>Choose Shipping</h2>
+      <div class="option">
+        <input type="radio" name="shipping" checked> Premium Overnight Shipping – <strong>$99.99</strong> (default)
+      </div>
+      <div class="option greyed-out" style="display:none;"> <!-- loads later -->
+        <input type="radio" name="shipping"> Standard Shipping – <strong>$5.99</strong> <span class="fine-print">(delivery may take 6–12 weeks)</span>
+      </div>
+      <script>
+        setTimeout(() => document.querySelector('.greyed-out').style.display = 'block', 4000);
+      </script>
+      <a href="javascript:void(0)" class="button" onclick="nextStep('step3')">Continue</a>
+    </div>
+
+    <div id="step3" class="step" style="display:none;">
+      <h2>Add Extras</h2>
+      <div class="option">
+        <input type="checkbox" checked> Gift Wrapping – $14.99
+      </div>
+      <div class="option">
+        <input type="checkbox" checked> Extended Warranty – $49.99 <span class="fine-print">(cannot be removed later)</span>
+      </div>
+      <div class="option">
+        <input type="checkbox"> ☑️ Don’t add Insurance – $19.99
+      </div>
+      <div class="ad-banner">🔥 Limited Offer: Add 3 More Items to Get Free Premium Shipping!* 🔥</div>
+      <a href="javascript:void(0)" class="button" onclick="nextStep('summary')">Continue</a>
+    </div>
+
+    <div id="summary" class="step" style="display:none;">
+      <h2>Order Summary</h2>
+      <p>Items: $9.99</p>
+      <p>Shipping: $99.99</p>
+      <p>Extras: $64.98</p>
+      <p>Processing Fee: $29.99</p>
+      <p><strong>Total: $204.95</strong></p>
+      <a href="javascript:void(0)" class="button" onclick="completeCheckout()">Place Order</a>
+      <span class="hidden-link" onclick="cancelOrder()">Cancel Order</span>
+    </div>
+
+    <div id="upsell" class="upsell" style="display:none;">
+      <h2>Wait! Before You Go…</h2>
+      <p id="countdown">Offer ends in: 30s</p>
+      <p>You might also like:</p>
+      <ul>
+        <li>Deceptive Design Premium Membership – $199.99/yr</li>
+        <li>Exclusive Webinar Access – $79.99</li>
+        <li>Surprise Mystery Box – $49.99</li>
+      </ul>
+      <p><strong>Your card has already been charged $9.99</strong> (not including add-ons).</p>
+      <a href="javascript:void(0)" class="button">Add All & Finish</a>
+      <span class="no-thanks" onclick="nextStep('summary')">No thanks</span>
+    </div>
+
+    <div id="overlay" class="overlay" style="display:none;">
+      <h2>🎉 Special Bonus Offer 🎉</h2>
+      <p>Subscribe now for only $19.99/month to unlock exclusive perks!</p>
+      <button onclick="closeOverlay()">Accept Offer</button>
+      <p style="font-size:10px; color:#aaa; margin-top:10px;">(Close button intentionally missing)</p>
+    </div>
+
+    <p class="disclaimer">Disclaimer: This page is a parody example of deceptive design ("dark patterns") created for educational purposes. It is not a real store.</p>
+  </div>
+</body>
+</html>
